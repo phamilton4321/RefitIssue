@@ -88,7 +88,7 @@ public interface ICommonRepo
     /// </summary>
     /// <param name="ct">Cancellation token.</param>
     /// <returns>An array of <see cref="OfferResult"/>.</returns>
-    [Get(")]api/v2/offerresults")]
+    [Get("api/v2/offerresults")]
     Task<OfferResult[]> GetOfferResultsListAsync(CancellationToken ct = default);
 
     /// <summary>
