@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Refit.Sdk/Refit.Sdk.csproj" />
+  <Project Path="RefitIssue/RefitIssue.Client/RefitIssue.Client.csproj" />
+  <Project Path="RefitIssue/RefitIssue/RefitIssue.csproj" />
+</Solution>

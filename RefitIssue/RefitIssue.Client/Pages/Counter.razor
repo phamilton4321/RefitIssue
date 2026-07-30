@@ -1,0 +1,35 @@
+﻿@page "/apitest"
+@using System.Text
+@using Refit.Sdk
+@inject ICommonRepo CommonRepo
+@rendermode InteractiveWebAssembly
+
+<PageTitle>Api Test</PageTitle>
+
+<p role="status">Result: @_apiResult</p>
+
+<button class="btn btn-primary" @onclick="RequestData">Click me</button>
+
+@code {
+    private string _apiResult="";
+
+    private async Task RequestData()
+    {
+        try
+        {
+            var builder = new StringBuilder();
+            var result = await CommonRepo.GetCountriesListAsync();
+            foreach (var item in result)
+            {
+                builder.AppendLine($"{item.CountryCode} - {item.Country}");
+            }
+
+            _apiResult = builder.ToString();
+        }
+        catch (Exception ex)
+        {
+            _apiResult = ex.Message;
+        }
+    }
+
+}
